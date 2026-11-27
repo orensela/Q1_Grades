@@ -96,14 +96,31 @@ class GradesApp(QWidget):
         )
         if not file_path:
             return
-        # כאן נכתוב בשלב הבא את קריאת הקובץ
+
+        self.selected_file = file_path
+        self.student_ids = []
+        self.original_grades = []
+        self.corrected_grades = []
+
+        with open(self.selected_file, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+
+        for line in lines[1:]:
+            line = line.strip()
+            if line:
+                parts = line.split(",")
+                student_id = parts[0].strip()
+                grade = int(parts[1].strip())
+                self.student_ids.append(student_id)
+                self.original_grades.append(grade)
+                self.corrected_grades.append(grade)
+
+        self.update_table()
 
     def apply_bonus(self):
-        # כאן נכתוב בשלב הבא את הוספת הבונוס עד 100
         pass
 
     def update_file(self):
-        # כאן נכתוב בשלב הבא את עדכון הקובץ ופתיחתו
         pass
 
 
