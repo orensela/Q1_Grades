@@ -118,7 +118,18 @@ class GradesApp(QWidget):
         self.update_table()
 
     def apply_bonus(self):
-        pass
+        text = self.bonus_input.text().strip()
+        if not text:
+            return
+
+        bonus = int(text)
+        for i in range(len(self.original_grades)):
+            new_grade = self.original_grades[i] + bonus
+            if new_grade > 100:
+                new_grade = 100
+            self.corrected_grades[i] = new_grade
+
+        self.update_table()
 
     def update_file(self):
         pass
